@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package hello;
+
+// 定义Hello服务相关消息
+message HelloRequest {
+  string name = 1;
+}
+
+message HelloResponse {
+  string message = 1;
+}
+
+// 定义用户相关消息
+message User {
+  int32 id = 1;
+  string name = 2;
+  string email = 3;
+  string phone = 4;
+}
+
+message CreateUserRequest {
+  string name = 1;
+  string email = 2;
+  string phone = 3;
+}
+
+message GetUserRequest {
+  int32 id = 1;
+}
+
+message DeleteUserRequest {
+  int32 id = 1;
+}
+
+message UserResponse {
+  User user = 1;
+}
+
+message UserListResponse {
+  repeated User users = 1;
+}
+
+message SuccessResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+// 定义Hello服务
+service HelloService {
+  rpc SayHello (HelloRequest) returns (HelloResponse);
+}
+
+// 定义用户管理服务
+service UserService {
+  rpc CreateUser (CreateUserRequest) returns (UserResponse);
+  rpc GetUser (GetUserRequest) returns (UserResponse);
+  rpc GetAllUsers (HelloRequest) returns (UserListResponse); // 使用HelloRequest作为空请求
+  rpc DeleteUser (DeleteUserRequest) returns (SuccessResponse);
+}

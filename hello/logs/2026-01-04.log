@@ -1,0 +1,31 @@
+2026-01-04 22:26:56,145 - grpc-service - INFO - Received SayHello request with name: Test
+2026-01-04 22:26:56,147 - grpc-service - INFO - Sent SayHello response: Hello, Test!
+2026-01-04 22:26:56,151 - grpc-service - INFO - Received CreateUser request: name=Test User, email=test@example.com
+2026-01-04 22:26:56,152 - grpc-service - INFO - User created successfully: ID 1
+2026-01-04 22:26:56,160 - grpc-service - INFO - Received GetUser request for ID: 1
+2026-01-04 22:26:56,160 - grpc-service - INFO - User found: ID 1
+2026-01-04 22:26:56,165 - grpc-service - INFO - Received GetUser request for ID: 999
+2026-01-04 22:26:56,165 - grpc-service - WARNING - User not found: ID 999
+2026-01-04 22:26:56,171 - grpc-service - INFO - Received GetAllUsers request
+2026-01-04 22:26:56,172 - grpc-service - INFO - Returning 2 users
+2026-01-04 22:26:56,180 - grpc-service - INFO - Received DeleteUser request for ID: 1
+2026-01-04 22:26:56,181 - grpc-service - INFO - User deleted successfully: ID 1
+2026-01-04 22:26:56,184 - grpc-service - INFO - Received DeleteUser request for ID: 999
+2026-01-04 22:26:56,185 - grpc-service - WARNING - Failed to delete user: ID 999
+2026-01-04 22:26:56,189 - grpc-service - INFO - Received CreateUser request: name=Test User, email=test@example.com
+2026-01-04 22:26:56,190 - grpc-service - ERROR - Error in CreateUser: Database error
+Traceback (most recent call last):
+  File "D:\SULEI\pyproj\python-demo\hello\server\server.py", line 45, in CreateUser
+    user = db_manager.create_user(request.name, request.email, request.phone)
+  File "C:\Users\sulei\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\sulei\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\sulei\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1228, in _execute_mock_call
+    raise effect
+Exception: Database error
+2026-01-04 22:27:21,627 - grpc-service - INFO - This is an info message
+2026-01-04 22:27:21,627 - grpc-service - WARNING - This is a warning message
+2026-01-04 22:27:21,627 - grpc-service - ERROR - This is an error message
